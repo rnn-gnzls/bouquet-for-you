@@ -114,7 +114,7 @@
       const rest = tokens.slice(i + 1).join(' ');
       b.textContent = rest ? ' ' + rest : '';
       morseEl.append(a, b);
-      await sleep(tokens[i] === '/' ? 160 : 260);
+      await sleep(tokens[i] === '/' ? 70 : 100);
     }
     decoding = false; decodeBtn.textContent = 'decoded ♡';
   });

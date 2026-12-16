@@ -1,4 +1,4 @@
-/* 3D glowing bouquets (three.js r128). Two separate builders: buildDion() and buildEunice(). */
+/* 3D glowing bouquets. Two separate builders: buildDion() and buildEunice(). */
 (() => {
   const T = window.THREE;
   if (!T) { console.warn('three.js did not load'); return; }
@@ -23,7 +23,7 @@
     return new T.CanvasTexture(c);
   }
   function halo(hex, size, opacity) {
-    const m = new T.SpriteMaterial({ map: glowTex, color: hex, transparent: true, opacity, blending: T.AdditiveBlending, depthWrite: false });
+    const m = new T.SpriteMaterial({ map: glowTex, color: hex, transparent: true, opacity, depthWrite: false });
     const s = new T.Sprite(m); s.scale.set(size, size, 1); s.userData.base = opacity; return s;
   }
 
@@ -119,7 +119,7 @@
     g.position.copy(curve.getPoint(1));
     g.quaternion.setFromUnitVectors(UP, curve.getTangent(1).normalize());
     g.rotateY(phase * 3);
-    const h = halo(fl.hex, fl.haloSize, 0.4); h.position.y = fl.glowY; g.add(h);
+    const h = halo(fl.hex, fl.haloSize * 0.7, 0.15); h.position.y = fl.glowY; g.add(h);
     group.add(g);
     updaters.push((t) => {
       const o = ease((t - delay - 1.5) / 3.2);                    // slow bloom
@@ -129,7 +129,7 @@
       fl.petals.forEach((p) => { p.mesh.rotation.x = lerp(p.closed, p.open, o) + breathe * o; });
       if (fl.extra) fl.extra.scale.setScalar(0.2 + 0.8 * o);
       const pulse = Math.sin(t * 1.4 + phase);
-      fl.mats[0].emissiveIntensity = 0.3 + 0.14 * pulse;
+      fl.mats[0].emissiveIntensity = 0.12 + 0.08 * pulse;
       h.material.opacity = h.userData.base * o * (0.8 + 0.2 * pulse);
     });
   }
@@ -165,7 +165,7 @@
 
   /* ---------- DION: soft tulips, green wrapper ---------- */
   function buildDion() {
-    const cols = ['#f4b9cc', '#a9d4ee', '#c7acea', '#b8dff0', '#f6c9d8', '#cdb8ee'];
+    const cols = ['#e0408a', '#2b8fd6', '#8a4bd1', '#1ba3bd', '#d13a9c', '#6c52d1'];
     const spots = [[0, 2.7, 0]];
     for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2 + 0.3; spots.push([Math.cos(a) * 0.95, 2.3, Math.sin(a) * 0.95]); }
     for (let k = 0; k < 4; k++) { const a = (k / 4) * Math.PI * 2 + 0.9; spots.push([Math.cos(a) * 1.65, 1.65, Math.sin(a) * 1.65]); }
@@ -184,7 +184,7 @@
     return new T.LatheGeometry(pts, 12);
   }
   function buildEunice() {
-    const cols = ['#a4cdea', '#b9daf1', '#9fc8e8', '#c2e0f3'];
+    const cols = ['#1f75d1', '#2493d6', '#2c5fc4', '#1c8abf'];
     const spots = [[0, 2.9, 0, 0.7]];
     for (let k = 0; k < 4; k++) { const a = (k / 4) * Math.PI * 2 + 0.4; spots.push([Math.cos(a) * 1.3, 2.35, Math.sin(a) * 1.3, 0.62]); }
     for (let k = 0; k < 3; k++) { const a = (k / 3) * Math.PI * 2 + 1.2; spots.push([Math.cos(a) * 1.9, 1.55, Math.sin(a) * 1.9, 0.6]); }
@@ -258,9 +258,9 @@
 
     scene.add(new T.HemisphereLight(0xffffff, 0xe6e0f0, 1.05));
     const sun = new T.DirectionalLight(0xffffff, 0.7); sun.position.set(3, 5, 4); scene.add(sun);
-    const inner = new T.PointLight(theme.light, 1.2, 7); inner.position.set(0, 1.8, 0); group.add(inner);
+    const inner = new T.PointLight(theme.light, 0.4, 7); inner.position.set(0, 1.8, 0); group.add(inner);
 
-    const back = halo(theme.glow, 8, 0.28); back.position.set(0, 1.4, -1.5); scene.add(back);   // soft aura behind
+    const back = halo(theme.glow, 7, 0.1); back.position.set(0, 1.4, -1.5); scene.add(back);
     const n = 70, arr = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
       const r = 2.3 + Math.random() * 1.5, a = Math.random() * Math.PI * 2;

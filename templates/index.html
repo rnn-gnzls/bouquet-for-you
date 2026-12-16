@@ -18,15 +18,15 @@
     <section id="homeView" class="home-view" {% if friend %}hidden{% endif %}>
       <p class="eyebrow">a little something, just for you</p>
       <h1>a bouquet<br><em>for you</em></h1>
-      <p class="intro">two little gardens, made with love<br>choose your name to find yours</p>
+      <p class="intro">choose your name to have yours</p>
       <div class="friend-buttons">
         <button class="friend-card dion-card" data-friend="dion">
-          <span class="card-flower">✿</span><span class="card-name">dion</span>
-          <span class="card-caption">a garden in soft colors</span>
+          <span class="card-flower">✿</span><span class="card-name">dion's</span>
+          <span class="card-caption">garden in soft colors</span>
         </button>
         <button class="friend-card eunice-card" data-friend="eunice">
-          <span class="card-flower">❀</span><span class="card-name">eunice</span>
-          <span class="card-caption">a little piece of blue</span>
+          <span class="card-flower">❀</span><span class="card-name">eunice's</span>
+          <span class="card-caption">little pieces of blue</span>
         </button>
       </div>
       <p class="footer-note">made of flowers, little thoughts, and morse code ♡</p>
@@ -38,13 +38,6 @@
       <button id="musicButton" class="music-button" aria-pressed="true">♪ music on</button>
 
       <div class="bouquet-stage" id="bouquetStage">
-        <div class="sparkles" aria-hidden="true">
-          <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>⋆</span><span>✦</span><span>✧</span><span>⋆</span>
-        </div>
-        <div class="butterfly butterfly-one" aria-hidden="true">🦋</div>
-        <div class="butterfly butterfly-two" aria-hidden="true">🦋</div>
-        <div class="butterfly butterfly-three" aria-hidden="true">🦋</div>
-
         <canvas id="bouquetCanvas" class="gl" role="img" aria-label="A glowing 3D bouquet of flowers"></canvas>
       </div>
 
