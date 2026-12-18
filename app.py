@@ -15,7 +15,7 @@ CONTENT = {
     "dion": {
         "name": "dion",
         "quote": "\"said \"i'll always be your friend\". took an oath, i'ma stick it out 'til the end\"",
-        "message": "Merry Christmas and Happy New Year! No matter where life takes you or what storms may come your way, "
+        "message": "Merry Christmas and [Advanced] Happy New Year! No matter where life takes you or what storms may come your way, "
         "I hope you always remember that you have someone who will stand beside you. May life be kind to you, "
         "and may you always find reasons to smile, even on the rainiest days. Here's to more memories!",
         "song": "/static/songs/dion.mp3",
@@ -23,7 +23,7 @@ CONTENT = {
     "eunice": {
         "name": "eunice",
         "quote": "\"a moment, a love, a dream, aloud, a kiss, a cry, our rights, our wrongs\"",
-        "message": "Merry Christmas and Happy New Year! I hope life continues to surprise you with beautiful moments, "
+        "message": "Merry Christmas and [Advanced] Happy New Year! I hope life continues to surprise you with beautiful moments, "
         "unexpected adventures, and countless reasons to feel alive. May you never lose that sweet disposition, "
         "always find beauty in the little things, and never stop looking forward to what's waiting beyond the horizon. "
         "Here's to making more memories worth remembering!",
