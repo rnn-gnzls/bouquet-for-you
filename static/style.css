@@ -649,3 +649,49 @@ button:focus-visible {
 .bouquet-stage canvas.gl:active {
     cursor: grabbing;
 }
+
+/* Music button */
+.music-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: fit-content;
+    margin: 0 auto 14px;
+    padding: 9px 16px;
+    border: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 40px;
+    background: rgba(255, 255, 255, .22);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #ffffff;
+    font: 500 11px 'DM Sans', sans-serif;
+    letter-spacing: .06em;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(75, 91, 77, .08);
+    transition: background .25s, opacity .25s, transform .25s;
+}
+
+.music-button:hover {
+    background: rgba(255, 255, 255, .38);
+}
+.music-button:active {
+    transform: translateY(0) scale(.97);
+}
+
+/* music on: brighter pill */
+.music-button[aria-pressed="true"] {
+    background: rgba(255, 255, 255, .34);
+}
+
+/* music off: dimmer */
+.music-button[aria-pressed="false"] {
+    opacity: .7;
+}
+
+@media (max-width: 600px) {
+    .music-button {
+        padding: 8px 13px;
+    }
+}

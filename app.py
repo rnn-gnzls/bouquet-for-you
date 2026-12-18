@@ -3,7 +3,7 @@ from flask import Flask, render_template, request, jsonify, session, redirect, u
 from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("FLASK_SECRET_KEY", "0919-2003")
+app.secret_key = os.environ.get("FLASK_SECRET_KEY") or os.urandom(32)
 
 PASSWORD_HASHES = {
     "dion": generate_password_hash(os.environ.get("DION_PASSWORD", "0623-2002")),
@@ -14,14 +14,19 @@ PASSWORD_HASHES = {
 CONTENT = {
     "dion": {
         "name": "dion",
-        "quote": "replace me with the quote that reminds you of dion",
-        "message": "replace me with dion's hidden message",
+        "quote": "\"said \"i'll always be your friend\". took an oath, i'ma stick it out 'til the end\"",
+        "message": "Merry Christmas and Happy New Year! No matter where life takes you or what storms may come your way, "
+        "I hope you always remember that you have someone who will stand beside you. May life be kind to you, "
+        "and may you always find reasons to smile, even on the rainiest days. Here's to more memories!",
         "song": "/static/songs/dion.mp3",
     },
     "eunice": {
         "name": "eunice",
-        "quote": "replace me with the quote that reminds you of eunice",
-        "message": "replace me with eunice's hidden message",
+        "quote": "\"a moment, a love, a dream, aloud, a kiss, a cry, our rights, our wrongs\"",
+        "message": "Merry Christmas and Happy New Year! I hope life continues to surprise you with beautiful moments, "
+        "unexpected adventures, and countless reasons to feel alive. May you never lose that sweet disposition, "
+        "always find beauty in the little things, and never stop looking forward to what's waiting beyond the horizon. "
+        "Here's to making more memories worth remembering!",
         "song": "/static/songs/eunice.mp3",
     },
 }
@@ -68,7 +73,7 @@ def login():
     friend = data.get("friend", "")
     password = data.get("password", "")
     if friend not in PASSWORD_HASHES or not check_password_hash(PASSWORD_HASHES[friend], password):
-        return jsonify(ok=False, message="That password doesn't match. Try again. 🌷"), 401
+        return jsonify(ok=False, message="That password doesn't match. Try again."), 401
     session.clear()
     session["friend"] = friend
     return jsonify({**payload(friend), "redirect": url_for("bouquet", friend=friend)})
@@ -90,4 +95,4 @@ def logout():
     return jsonify(ok=True, redirect=url_for("home"))
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    app.run(debug=True)
