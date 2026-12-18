@@ -163,7 +163,7 @@
     updaters.push((t) => wr.scale.setScalar(0.01 + 0.99 * ease(t / 0.9)));
   }
 
-  /* ---------- DION: soft tulips, green wrapper ---------- */
+  /* ---------- DION: soft-colored tulips, green wrapper ---------- */
   function buildDion() {
     const cols = ['#e0408a', '#2b8fd6', '#8a4bd1', '#1ba3bd', '#d13a9c', '#6c52d1'];
     const spots = [[0, 2.7, 0]];
@@ -214,7 +214,7 @@
     return { glow: 0xa9d3f2, light: 0xcfe8ff, dust: 0xcfe8ff };
   }
 
-  /* ---------- lifecycle ---------- */
+  /* ---------- cycle ---------- */
   function fit() {
     const c = renderer.domElement, w = c.clientWidth, h = c.clientHeight;
     if (!w || !h) return;

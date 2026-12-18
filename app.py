@@ -10,22 +10,24 @@ PASSWORD_HASHES = {
     "eunice": generate_password_hash(os.environ.get("EUNICE_PASSWORD", "1212-2005")),
 }
 
-# Fill these in. Songs go in static/songs/
 CONTENT = {
     "dion": {
         "name": "dion",
         "quote": "\"said \"i'll always be your friend\". took an oath, i'ma stick it out 'til the end\"",
-        "message": "Merry Christmas and [Advanced] Happy New Year! No matter where life takes you or what storms may come your way, "
+        "message": "Merry Christmas and Advanced Happy New Year!\n\n"
+        "No matter where life takes you or what storms may come your way, "
         "I hope you always remember that you have someone who will stand beside you. May life be kind to you, "
-        "and may you always find reasons to smile, even on the rainiest days. Here's to more memories!",
+        "and may you always find reasons to smile, even on the rainiest days.\n\n"
+        "Here's to more memories and beautiful moments!",
         "song": "/static/songs/dion.mp3",
     },
     "eunice": {
         "name": "eunice",
         "quote": "\"a moment, a love, a dream, aloud, a kiss, a cry, our rights, our wrongs\"",
-        "message": "Merry Christmas and [Advanced] Happy New Year! I hope life continues to surprise you with beautiful moments, "
+        "message": "Merry Christmas and Advanced Happy New Year!\n\n" 
+        "I hope life continues to surprise you with beautiful moments, "
         "unexpected adventures, and countless reasons to feel alive. May you never lose that sweet disposition, "
-        "always find beauty in the little things, and never stop looking forward to what's waiting beyond the horizon. "
+        "always find beauty in the little things, and never stop looking forward to what's waiting beyond the horizon.\n\n"
         "Here's to making more memories worth remembering!",
         "song": "/static/songs/eunice.mp3",
     },
@@ -41,12 +43,16 @@ MORSE = {
 }
 
 def to_morse(text):
-    words = []
-    for word in text.lower().split():
-        letters = [MORSE[c] for c in word if c in MORSE]
-        if letters:
-            words.append(" ".join(letters))
-    return " / ".join(words)
+    paragraphs = []
+    for paragraph in text.split("\n\n"):
+        words = []
+        for word in paragraph.lower().split():
+            letters = [MORSE[c] for c in word if c in MORSE]
+            if letters:
+                words.append(" ".join(letters))
+        if words:
+            paragraphs.append(" / ".join(words))
+    return " // ".join(paragraphs)
 
 def payload(friend):
     c = CONTENT[friend]
