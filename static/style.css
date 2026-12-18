@@ -379,7 +379,7 @@ h2 {
     color: #9b8190;
     margin: 4px 0 12px;
 }
-.letter-top button,
+
 .dialog-close {
     border: 0;
     background: none;
@@ -387,6 +387,15 @@ h2 {
     color: #ffffff;
     cursor: pointer;
 }
+
+.letter-top button{
+    border: 0;
+    background: none;
+    font-size: 22px;
+    color: #9b8190;
+    cursor: pointer;
+}
+
 .letter-hint {
     font-size: 11px;
     color: #a0a79e;
